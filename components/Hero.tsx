@@ -21,8 +21,8 @@ export default function Hero({ total }: { total: number }) {
       <Hero3D />
       <div className="relative z-10 mx-auto w-full max-w-6xl">
         <div className="max-w-2xl">
-          <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs tracking-widest text-[var(--cyan)]">
-            <span className="pulse-ring h-2 w-2 rounded-full bg-[var(--cyan)]" /> NOUVELLE GÉNÉRATION TECH
+          <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs tracking-widest text-(--cyan)">
+            <span className="pulse-ring h-2 w-2 rounded-full bg-(--cyan)" /> NOUVELLE GÉNÉRATION TECH
           </span>
           <h1 className="font-display mt-6 text-4xl font-black leading-[1.05] sm:text-6xl lg:text-7xl">
             Le futur

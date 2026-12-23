@@ -57,7 +57,7 @@ export default function Catalogue() {
             <button
               key={c}
               onClick={() => setCat(c)}
-              className={`rounded-full px-4 py-2 text-sm transition ${cat === c ? "btn-neon !py-2" : "btn-ghost !py-2"}`}
+              className={`rounded-full px-4 py-2 text-sm transition ${cat === c ? "btn-neon py-2!" : "btn-ghost py-2!"}`}
             >
               {c}
             </button>
@@ -66,12 +66,12 @@ export default function Catalogue() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="🔍 Rechercher…"
-            className="field ml-auto max-w-[14rem]"
+            className="field ml-auto max-w-56"
           />
         </div>
 
         {loading && <p className="mt-16 text-center text-white/65">Chargement…</p>}
-        {error && !loading && <p className="mt-16 text-center text-[var(--pink)]">Impossible de charger les produits : {error}</p>}
+        {error && !loading && <p className="mt-16 text-center text-(--pink)">Impossible de charger les produits : {error}</p>}
         {!loading && !error && shown.length === 0 && (
           <p className="mt-16 text-center text-white/65">Aucun produit trouvé.</p>
         )}
