@@ -21,7 +21,7 @@ export default function CursorGlow() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-0 hidden h-100 rounded-full opacity-40 md:block"
+      className="pointer-events-none fixed left-0 top-0 z-0 hidden h-[400px] w-[400px] rounded-full opacity-40 md:block"
       style={{ background: "radial-gradient(circle, rgba(139,92,255,.35), transparent 65%)", filter: "blur(30px)" }}
     />
   );

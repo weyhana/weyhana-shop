@@ -7,9 +7,10 @@ import { dateFr, fcfa } from "@/lib/format";
 import type { Suivi } from "@/lib/types";
 
 const FLOW = [
-  { key: "created", label: "Commande enregistrée", icon: "📦" },
-  { key: "started", label: "En cours de livraison", icon: "🚚" },
-  { key: "finished", label: "Livrée", icon: "🎉" },
+  { key: "en_preparation", label: "En préparation", icon: "📦" },
+  { key: "expediee", label: "Expédiée", icon: "🚚" },
+  { key: "en_transit", label: "En route", icon: "🛣️" },
+  { key: "livree", label: "Livrée", icon: "🎉" },
 ];
 
 function SuiviInner() {
@@ -47,7 +48,7 @@ function SuiviInner() {
     return () => clearInterval(t);
   }, [data, search]);
 
-  const cancelled = data?.statut === "cancelled";
+  const cancelled = data?.statut === "annulee";
   const idx = data ? FLOW.findIndex((s) => s.key === data.statut) : -1;
 
   return (
@@ -66,13 +67,13 @@ function SuiviInner() {
               <p className="text-center text-xl text-[var(--pink)]">❌ Commande annulée</p>
             ) : (
               <div className="relative flex justify-between">
-                <div className="absolute left-[17%] right-[17%] top-6 h-1 rounded bg-white/10" />
+                <div className="absolute left-[12%] right-[12%] top-6 h-1 rounded bg-white/10" />
                 <div
-                  className="absolute left-[17%] top-6 h-1 rounded bg-gradient-to-r from-[var(--cyan)] to-[var(--pink)] transition-all duration-1000"
-                  style={{ width: `${Math.max(0, idx) * (66 / (FLOW.length - 1))}%` }}
+                  className="absolute left-[12%] top-6 h-1 rounded bg-gradient-to-r from-[var(--cyan)] to-[var(--pink)] transition-all duration-1000"
+                  style={{ width: `${Math.max(0, idx) * (76 / (FLOW.length - 1))}%` }}
                 />
                 {FLOW.map((s, i) => (
-                  <div key={s.key} className="relative z-10 w-1/3 text-center">
+                  <div key={s.key} className="relative z-10 w-1/4 text-center">
                     <div className={`mx-auto grid h-12 w-12 place-items-center rounded-full text-xl ${i <= idx ? "bg-[var(--cyan)]/20 ring-2 ring-[var(--cyan)]" : "bg-white/5"} ${i === idx ? "pulse-ring" : ""}`}>{s.icon}</div>
                     <p className={`mt-2 text-xs ${i <= idx ? "text-white" : "text-white/40"}`}>{s.label}</p>
                   </div>
@@ -99,7 +100,7 @@ function SuiviInner() {
               {[...data.etapes].reverse().map((e, i) => (
                 <li key={i} className="relative">
                   <span className="absolute -left-[26px] top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--cyan)]" />
-                  <p className="text-sm font-semibold">{FLOW.find((s) => s.key === e.Statut)?.label ?? (e.Statut === "cancelled" ? "Annulée" : e.Statut)}</p>
+                  <p className="text-sm font-semibold">{FLOW.find((s) => s.key === e.Statut)?.label ?? (e.Statut === "annulee" ? "Annulée" : e.Statut)}</p>
                   {e.Commentaire && <p className="text-sm text-white/70">{e.Commentaire}</p>}
                   <p className="text-xs text-white/40">{dateFr(e.DateEtape, true)}</p>
                 </li>

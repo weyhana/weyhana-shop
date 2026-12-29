@@ -56,7 +56,7 @@ export default function CommandePage() {
         <p className="mt-3 text-white/65">Tu paieras {fcfa(done.total)} à la livraison. Garde précieusement ton numéro de suivi :</p>
         <button
           onClick={() => { navigator.clipboard?.writeText(done.numeroSuivi); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
-          className="glass font-display mt-6 rounded-2xl px-8 py-4 text-2xl tracking-widest text-(--cyan) transition hover:scale-105"
+          className="glass font-display mt-6 rounded-2xl px-8 py-4 text-2xl tracking-widest text-[var(--cyan)] transition hover:scale-105"
         >
           {done.numeroSuivi}
         </button>
@@ -97,7 +97,7 @@ export default function CommandePage() {
           </div>
           <input required className="field" placeholder="Adresse de livraison * (quartier, rue, repère)" value={form.adresse} onChange={set("adresse")} maxLength={255} />
           <textarea className="field" rows={3} placeholder="Instructions pour le livreur (facultatif)" value={form.notes} onChange={set("notes")} maxLength={500} />
-          {error && <p className="rounded-xl bg-(--pink)]/15 p-3 text-sm text-[v(--pink)]">{error}</p>}
+          {error && <p className="rounded-xl bg-[var(--pink)]/15 p-3 text-sm text-[var(--pink)]">{error}</p>}
           <button className="btn-neon w-full" disabled={busy}>{busy ? "Envoi…" : `Confirmer · ${fcfa(total)}`}</button>
           <p className="text-center text-xs text-white/60">💵 Paiement en espèces à la livraison. Aucun compte requis.</p>
         </form>
